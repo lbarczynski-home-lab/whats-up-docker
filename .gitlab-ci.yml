@@ -18,6 +18,7 @@ setup:generate-build-artifacts:
     - cp -r src/envs $BUILD_ARTIFACTS_DIR/
     # auth
     - sed -i "s|^WUD_AUTH_OIDC_AUTHELIA_CLIENTSECRET=.*|WUD_AUTH_OIDC_AUTHELIA_CLIENTSECRET=${WUD_OAUTH_CLIENT_SECRET}|" $BUILD_ARTIFACTS_DIR/envs/auth/authelia.env
+    - 'sed -i "s|^WUD_AUTH_SESSION_SECRET=.*|WUD_AUTH_SESSION_SECRET=${WUD_SESSION_SECRET:?ERROR: WUD_SESSION_SECRET is required and cannot be empty}|" $BUILD_ARTIFACTS_DIR/envs/auth/session.env'
     # discord
     - sed -i "s|^WUD_TRIGGER_DISCORD_NOTIFICATIONS_URL=.*|WUD_TRIGGER_DISCORD_NOTIFICATIONS_URL=${DISCORD_NOTIFICATIONS_CHANNEL_WEBHOOK_URL}|" $BUILD_ARTIFACTS_DIR/envs/triggers/discord.env
     # mqtt

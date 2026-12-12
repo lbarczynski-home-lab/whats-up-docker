@@ -9,6 +9,7 @@ services:
     env_file:
       - envs/auth/authelia.env
       - envs/auth/basic.env
+      - envs/auth/session.env
       # triggers
       - envs/triggers/smtp.env
       - envs/triggers/discord.env
