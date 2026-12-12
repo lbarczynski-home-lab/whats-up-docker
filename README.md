@@ -1,6 +1,6 @@
 # What's Up Docker (WUD)
 
-> Version: `9.6.0` | Image: `ghcr.io/getwud/wud:9.6.0` | Upstream: https://github.com/getwud/wud
+> Version: `9.10.1` | Image: `ghcr.io/getwud/wud:9.10.1` | Upstream: https://github.com/getwud/wud
 
 Centralized multi-host Docker image update monitor for the homelab fleet, serving an OIDC-protected web UI, an HTTP Basic Auth API for automation, and multi-channel update notifications.
 
