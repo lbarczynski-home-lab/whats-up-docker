@@ -6,6 +6,8 @@ services:
     environment:
       TZ: Europe/Warsaw
       WUD_LOG_LEVEL: INFO
+      WUD_REGISTRY_DEFAULTS: hub,ghcr,lscr,quay,gcr,ecr
+      WUD_SERVER_UI_ITEMSPERPAGE: "50"
     env_file:
       - envs/auth/authelia.env
       - envs/auth/basic.env

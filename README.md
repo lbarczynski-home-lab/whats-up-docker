@@ -27,6 +27,7 @@ flowchart LR
 - **Opt-In Multi-Host Polling**: Monitors only containers explicitly labeled `wud.watch=true` across 7 watched Docker hosts (local read-only socket on `infrastructure`, 5 remote Proxmox VMs on internal TCP `:2375`, and `nas.srv.xbhl.intranet` via `docker-socket-proxy`; `networking.vm.xbhl.intranet` has no watcher yet).
 - **Dual Native Authentication**: Pairs native Authelia OIDC auto-redirect for browser SSO with committed APR1 HTTP Basic Auth (`api` user) and omits Traefik `forwardAuth` middleware so `/api/containers` (`home-lab/automations` `triage-updates`, Homepage) and `/health` (Gatus) stay reachable; browser sessions are signed with a persistent `WUD_AUTH_SESSION_SECRET` so logins survive container recreation and upgrades.
 - **Read-Only Alert Fan-Out**: Dispatches release notifications to Discord webhooks, Home Assistant MQTT discovery, and one-shot SMTP mail with zero Docker auto-update triggers, keeping upgrades strictly GitOps-driven.
+- **Registry Allow-Listing & UI Defaults**: Restricts default anonymous registry polling via `WUD_REGISTRY_DEFAULTS` (`hub,ghcr,lscr,quay,gcr,ecr`) and sets the web UI default page size to `50` items (`WUD_SERVER_UI_ITEMSPERPAGE`).
 
 ### External Credentials
 
